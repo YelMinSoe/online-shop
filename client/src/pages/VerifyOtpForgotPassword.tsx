@@ -6,6 +6,7 @@ import axios, { isAxiosError } from "@/helpers/axios"
 
 import { useNavigate } from "react-router"
 import { toast } from "react-toastify"
+import { Loader2 } from "lucide-react"
 
 const verifyOtpSchema = z.object({
   otp: z.string().regex(/^\d{6}$/, "OTP must be 6 digits"),
@@ -20,7 +21,7 @@ const VerifyOtpForgotPassword = () => {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
     reset,
     setError,
   } = useForm<verifyOtpFormData>({
@@ -86,7 +87,14 @@ const VerifyOtpForgotPassword = () => {
           variant="default"
           className="w-full cursor-pointer md:h-11 md:text-base lg:h-14 lg:text-lg"
         >
-          Submit
+          {isSubmitting ? (
+            <>
+              <Loader2 className="mr-2 size-4 animate-spin" />
+              Submitting...
+            </>
+          ) : (
+            "Submit"
+          )}
         </Button>
       </form>
     </div>

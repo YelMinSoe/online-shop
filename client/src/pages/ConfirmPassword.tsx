@@ -7,7 +7,7 @@ import axios, { isAxiosError } from "@/helpers/axios"
 import { toast } from "react-toastify"
 import { useNavigate } from "react-router"
 import { useState } from "react"
-import { Eye, EyeOff } from "lucide-react"
+import { Eye, EyeOff, Loader2 } from "lucide-react"
 import { useAuth } from "@/hooks/useAuth"
 
 const confirmPasswordSchema = z.object({
@@ -26,7 +26,7 @@ const ConfirmPassword = () => {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
     reset,
     setError,
   } = useForm<confirmPasswordFormData>({
@@ -102,8 +102,16 @@ const ConfirmPassword = () => {
           type="submit"
           variant="default"
           className="w-full cursor-pointer md:h-11 md:text-base lg:h-14 lg:text-lg"
+          disabled={isSubmitting}
         >
-          Register
+          {isSubmitting ? (
+            <>
+              <Loader2 className="mr-2 size-4 animate-spin" />
+              Registering...
+            </>
+          ) : (
+            "Register"
+          )}
         </Button>
       </form>
     </div>

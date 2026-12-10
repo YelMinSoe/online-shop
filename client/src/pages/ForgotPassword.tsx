@@ -6,6 +6,7 @@ import { useNavigate } from "react-router"
 import axios from "@/helpers/axios"
 
 import { toast } from "react-toastify"
+import { Loader2 } from "lucide-react"
 
 const forgotPasswordSchema = z.object({
   email: z.email("Invalid email address"),
@@ -19,7 +20,7 @@ const ForgotPassword = () => {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
     reset,
     setError,
   } = useForm<ForgotPasswordFormData>({
@@ -73,7 +74,14 @@ const ForgotPassword = () => {
           variant="default"
           className="w-full cursor-pointer md:h-11 md:text-base lg:h-14 lg:text-lg"
         >
-          Request OTP
+          {isSubmitting ? (
+            <>
+              <Loader2 className="mr-2 size-4 animate-spin" />
+              Sending...
+            </>
+          ) : (
+            "Request OTP"
+          )}
         </Button>
       </form>
     </div>
