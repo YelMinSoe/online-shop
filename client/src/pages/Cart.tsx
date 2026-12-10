@@ -65,7 +65,7 @@ const Cart = () => {
                 <div>
                   <h3 className="line-clamp-1 font-semibold">{item.name}</h3>
                   <p className="text-sm text-muted-foreground">
-                    {item.price.toLocaleString()} MMK
+                    ¥ {item.price.toLocaleString()}
                   </p>
                 </div>
                 <button

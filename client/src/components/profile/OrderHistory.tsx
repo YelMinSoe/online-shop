@@ -243,13 +243,15 @@ const OrderHistory = () => {
                           {line.product.name}
                         </Link>
                         <p className="text-xs text-muted-foreground">
-                          {Number(line.price).toLocaleString()} MMK ×{" "}
+                          ¥ {Number(line.price).toLocaleString()} ×{" "}
                           {line.quantity}
                         </p>
                       </div>
                       <p className="shrink-0 font-medium">
-                        {(Number(line.price) * line.quantity).toLocaleString()}{" "}
-                        MMK
+                        ¥{" "}
+                        {(
+                          Number(line.price) * line.quantity
+                        ).toLocaleString()}{" "}
                       </p>
                     </li>
                   ))}
@@ -267,7 +269,7 @@ const OrderHistory = () => {
                           : "text-green-600"
                       }`}
                     >
-                      {Number(order.totalPrice).toLocaleString()} MMK
+                      ¥ {Number(order.totalPrice).toLocaleString()}
                     </span>
                   </div>
 

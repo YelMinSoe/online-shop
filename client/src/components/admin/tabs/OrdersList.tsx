@@ -286,7 +286,7 @@ const OrdersList = ({ status }: Props) => {
                 <div>
                   <span className="text-sm text-muted-foreground">Total </span>
                   <span className="text-lg font-bold text-green-600">
-                    {Number(o.totalPrice).toLocaleString()} MMK
+                    ¥ {Number(o.totalPrice).toLocaleString()}
                   </span>
                 </div>
 

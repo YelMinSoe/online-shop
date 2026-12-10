@@ -158,7 +158,7 @@ const ProductDetails = () => {
 
           <div className="flex flex-wrap items-baseline gap-3">
             <span className="text-3xl font-bold text-green-600">
-              {finalPrice.toLocaleString()} MMK
+              ¥ {finalPrice.toLocaleString()}
             </span>
             {hasDiscount && (
               <>
@@ -166,7 +166,7 @@ const ProductDetails = () => {
                   {price.toLocaleString()}
                 </span>
                 <span className="rounded-md bg-red-50 px-2 py-0.5 text-sm font-medium text-red-600 dark:bg-red-950">
-                  Save {saved.toLocaleString()} MMK
+                  Save ¥ {saved.toLocaleString()}
                 </span>
               </>
             )}
@@ -213,7 +213,7 @@ const ProductDetails = () => {
         <div>
           <p className="text-xs text-muted-foreground">Total price</p>
           <p className="text-lg font-bold text-green-600">
-            {finalPrice.toLocaleString()} MMK
+            ¥ {finalPrice.toLocaleString()}
           </p>
         </div>
         <Button

@@ -400,7 +400,7 @@ const CheckoutDialog = ({ open, onOpenChange }: Props) => {
             <div className="flex items-center justify-between rounded-lg px-4 py-3">
               <span className="text-md font-bold">Total</span>
               <span className="text-lg font-bold text-red-500">
-                {totalPrice.toLocaleString()} MMK
+                ¥ {totalPrice.toLocaleString()}
               </span>
             </div>
 
