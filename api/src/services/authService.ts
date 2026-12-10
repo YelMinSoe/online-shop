@@ -28,7 +28,8 @@ export const authServices = {
   // Register Service / request otp is started from here
   register: async (email: string) => {
     // otp is here
-    const otp = otpGenerator();
+    // const otp = otpGenerator();  //in production
+    const otp = 123456;
     // remember is here
     const rememberToken = tokenGenerator();
     // user is here and check user existing
@@ -63,10 +64,9 @@ export const authServices = {
     }
 
     // Sending Email is here
-    await sendEmail({ to: email, viewFileName: "email", otp });
+    // await sendEmail({ to: email, viewFileName: "email", otp });
 
     // Return values are here but in production, we will not return otp for security.
-    return { otp };
   },
   /* 
   Veriry OTP is started from here
@@ -301,7 +301,8 @@ export const authServices = {
       });
     }
 
-    const otp = otpGenerator();
+    // const otp = otpGenerator(); // in production
+    const otp = 123456;
 
     const salt = await bcrypt.genSalt(10);
     const hashOtp = await bcrypt.hash(otp.toString(), salt);
@@ -309,10 +310,9 @@ export const authServices = {
     await updateOtp(otpRow!.id, { otp: hashOtp, errorCount: 0 });
 
     // Sending Email is here
-    await sendEmail({ to: email, viewFileName: "email", otp });
+    // await sendEmail({ to: email, viewFileName: "email", otp });
 
     // Return values are here but in production, we will not return otp for security.
-    return { otp };
   },
 
   /* 

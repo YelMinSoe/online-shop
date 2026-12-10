@@ -25,11 +25,10 @@ export const authControllers = {
       }
       const { email } = req.body;
       // Calling auth Service with return value of rememberToken and otp
-      const { otp } = await authServices.register(email);
+      await authServices.register(email);
 
       return res.status(200).json({
         message: "We sent OTP to your email.Please check it.",
-        otp,
       });
     },
   ],
@@ -118,10 +117,10 @@ export const authControllers = {
         errorResponse(401, errors[0].msg);
       }
       const { email } = req.body;
-      const { otp } = await authServices.forgetPassword(email);
+      await authServices.forgetPassword(email);
       res
         .status(200)
-        .json({ otp, message: "We sent OTP to your email.Please check it." });
+        .json({ message: "We sent OTP to your email.Please check it." });
     },
   ],
   // Verify Otp for forget password is started from here
