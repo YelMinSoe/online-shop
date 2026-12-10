@@ -26,7 +26,7 @@ const Register = () => {
   } = useForm<RegisterFormData>({
     resolver: zodResolver(registerSchema),
   })
-  const onSubmit = (data: RegisterFormData) => {
+  const onSubmit = async (data: RegisterFormData) => {
     const requestOtp = async () => {
       try {
         const response = await axios.post("/api/auth/register", data)
@@ -45,7 +45,7 @@ const Register = () => {
         }
       }
     }
-    requestOtp()
+    await requestOtp()
   }
   return (
     <div className="flex min-h-[calc(100vh-68px)] items-center justify-center px-4">
